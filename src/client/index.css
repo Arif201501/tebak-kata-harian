@@ -1,0 +1,89 @@
+@import 'tailwindcss';
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Tile pop when a letter is typed. */
+@keyframes tkh-pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.tkh-pop {
+  animation: tkh-pop 0.12s ease-in-out;
+}
+
+/* Grid shake on an invalid guess. */
+@keyframes tkh-shake {
+  10%,
+  90% {
+    transform: translateX(-1px);
+  }
+  20%,
+  80% {
+    transform: translateX(2px);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translateX(-4px);
+  }
+  40%,
+  60% {
+    transform: translateX(4px);
+  }
+}
+
+.tkh-shake {
+  animation: tkh-shake 0.5s ease-in-out;
+}
+
+/* Desktop preview: the expanded-view modal is shorter than the full game
+   column, so without this the on-screen keyboard sits below the fold and
+   must be scrolled into view. These rules shrink tiles/keys on short
+   viewports so the whole game (header + grid + keyboard) fits without
+   scrolling. Mobile is unaffected: phones open the game nearly full-screen
+   (tall viewport), so the default sizes apply there.
+   Note: these rules are unlayered, so they win over Tailwind utilities. */
+@media (max-height: 760px) {
+  .tkh-tile {
+    width: 2.625rem;
+    height: 2.625rem;
+    font-size: 1.25rem;
+  }
+  .tkh-key {
+    height: 2.75rem;
+  }
+  .tkh-grid {
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+    gap: 0.25rem;
+  }
+  .tkh-result {
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+  .tkh-share-pre {
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+}
+
+@media (max-height: 620px) {
+  .tkh-tile {
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: 1.125rem;
+  }
+  .tkh-key {
+    height: 2.5rem;
+  }
+}

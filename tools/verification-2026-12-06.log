@@ -1,0 +1,137 @@
+Tebak Kata Harian — verification run, 2026-12-06 ~23:50 WIB (after QC MINOR-1..6 fixes)
+
+=== npm run build ===
+
+> tebak-kata-harian@0.0.0 build
+> vite build
+
+✔ Build complete (3447ms)
+EXIT_BUILD=0
+
+=== npm run test:types ===
+
+> tebak-kata-harian@0.0.0 test:types
+> tsc --build
+
+EXIT_TYPES=0
+
+=== npm run lint ===
+
+> tebak-kata-harian@0.0.0 lint
+> eslint 'src/**/*.{ts,tsx}'
+
+EXIT_LINT=0
+
+=== npm run test:unit ===
+
+> tebak-kata-harian@0.0.0 test:unit
+> node --experimental-strip-types --no-warnings=ExperimentalWarning --test "src/**/*.test.ts"
+
+✔ statsKey: prefixes the user id (2.566212ms)
+✔ emptyStats: all counters zero, no last played date (1.59233ms)
+✔ toStatsResponse: maps both field namings from the same values (0.524007ms)
+✔ isValidDateString: accepts real calendar dates (0.867572ms)
+✔ isValidDateString: rejects impossible or malformed dates (0.49277ms)
+✔ previousDay: steps back one calendar day, across boundaries (0.821032ms)
+✔ parseStoredStats: missing/empty blob -> empty stats (0.681392ms)
+✔ parseStoredStats: valid blob round-trips (0.617076ms)
+✔ parseStoredStats: fails closed to empty stats on corrupt input (1.752771ms)
+✔ parseStoredStats: unknown extra fields are dropped, known fields kept (0.836315ms)
+✔ applyGameResult: same-day replay is not double-counted (0.498738ms)
+✔ applyGameResult: first win starts a streak of 1 (0.26022ms)
+✔ applyGameResult: win on the next day extends the streak (0.294181ms)
+✔ applyGameResult: win after a gap restarts the streak at 1 (0.174732ms)
+✔ applyGameResult: loss resets the streak to 0 but keeps the best (0.215133ms)
+✔ applyGameResult: first game ever is a loss (1.006611ms)
+API Init Error: postId not found in devvit context
+API Stats Error: Error: Devvit config is not available. Make sure to call getDevvitConfig() after the Devvit runtime has been initialized.
+    at getDevvitConfig (file:///home/hatch/workspace/contests/reddit-game-of-the-day/tebak-kata-harian/node_modules/@devvit/shared-types/server/get-devvit-config.js:7:15)
+    at RedisClient._RedisClient_plugin_get (file:///home/hatch/workspace/contests/reddit-game-of-the-day/tebak-kata-harian/node_modules/@devvit/redis/RedisClient.js:596:12)
+    at __classPrivateFieldGet (file:///home/hatch/workspace/contests/reddit-game-of-the-day/tebak-kata-harian/node_modules/@devvit/redis/RedisClient.js:10:48)
+    at RedisClient.get (file:///home/hatch/workspace/contests/reddit-game-of-the-day/tebak-kata-harian/node_modules/@devvit/redis/RedisClient.js:287:36)
+    at getUserStats (file:///home/hatch/workspace/contests/reddit-game-of-the-day/tebak-kata-harian/src/server/core/stats.ts:147:27)
+    at Array.<anonymous> (file:///home/hatch/workspace/contests/reddit-game-of-the-day/tebak-kata-harian/src/server/routes/api.ts:83:25)
+    at #dispatch (file:///home/hatch/workspace/contests/reddit-game-of-the-day/tebak-kata-harian/node_modules/hono/dist/hono-base.js:270:34)
+    at Hono.fetch (file:///home/hatch/workspace/contests/reddit-game-of-the-day/tebak-kata-harian/node_modules/hono/dist/hono-base.js:301:24)
+    at Hono.request (file:///home/hatch/workspace/contests/reddit-game-of-the-day/tebak-kata-harian/node_modules/hono/dist/hono-base.js:318:15)
+    at file:///home/hatch/workspace/contests/reddit-game-of-the-day/tebak-kata-harian/src/server/routes/api.test.ts:46:39
+API Stats Save Error: Error: Devvit config is not available. Make sure to call getDevvitConfig() after the Devvit runtime has been initialized.
+    at getDevvitConfig (file:///home/hatch/workspace/contests/reddit-game-of-the-day/tebak-kata-harian/node_modules/@devvit/shared-types/server/get-devvit-config.js:7:15)
+    at RedisClient._RedisClient_plugin_get (file:///home/hatch/workspace/contests/reddit-game-of-the-day/tebak-kata-harian/node_modules/@devvit/redis/RedisClient.js:596:12)
+    at __classPrivateFieldGet (file:///home/hatch/workspace/contests/reddit-game-of-the-day/tebak-kata-harian/node_modules/@devvit/redis/RedisClient.js:10:48)
+    at RedisClient.get (file:///home/hatch/workspace/contests/reddit-game-of-the-day/tebak-kata-harian/node_modules/@devvit/redis/RedisClient.js:287:36)
+    at getUserStats (file:///home/hatch/workspace/contests/reddit-game-of-the-day/tebak-kata-harian/src/server/core/stats.ts:147:27)
+    at recordGame (file:///home/hatch/workspace/contests/reddit-game-of-the-day/tebak-kata-harian/src/server/core/stats.ts:163:26)
+    at Array.<anonymous> (file:///home/hatch/workspace/contests/reddit-game-of-the-day/tebak-kata-harian/src/server/routes/api.ts:144:25)
+    at async TestContext.<anonymous> (file:///home/hatch/workspace/contests/reddit-game-of-the-day/tebak-kata-harian/src/server/routes/api.test.ts:147:15)
+    at async Test.run (node:internal/test_runner/test:1409:7)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+API Share Error: Error: Devvit config is not available. Make sure to call getDevvitConfig() after the Devvit runtime has been initialized.
+    at getDevvitConfig (file:///home/hatch/workspace/contests/reddit-game-of-the-day/tebak-kata-harian/node_modules/@devvit/shared-types/server/get-devvit-config.js:7:15)
+    at getRedditApiPlugins (file:///home/hatch/workspace/contests/reddit-game-of-the-day/tebak-kata-harian/node_modules/@devvit/reddit/plugin.js:33:16)
+    at Comment.submit (file:///home/hatch/workspace/contests/reddit-game-of-the-day/tebak-kata-harian/node_modules/@devvit/reddit/models/Comment.js:554:76)
+    at RedditClient.submitComment (file:///home/hatch/workspace/contests/reddit-game-of-the-day/tebak-kata-harian/node_modules/@devvit/reddit/RedditClient.js:507:24)
+    at Array.<anonymous> (file:///home/hatch/workspace/contests/reddit-game-of-the-day/tebak-kata-harian/src/server/routes/api.ts:215:34)
+    at async TestContext.<anonymous> (file:///home/hatch/workspace/contests/reddit-game-of-the-day/tebak-kata-harian/src/server/routes/api.test.ts:205:15)
+    at async Test.run (node:internal/test_runner/test:1409:7)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+✔ GET /init: missing postId in context -> 400 (10.775863ms)
+✔ GET /stats: no userId -> 401 (1.581474ms)
+✔ GET /stats: logged in but no Devvit Redis -> fails closed with JSON 500 (1.704578ms)
+✔ POST /stats: no userId -> 401 (1.454903ms)
+✔ POST /stats: malformed JSON body -> 400 (1.55901ms)
+✔ POST /stats: null body -> 400 (0.989816ms)
+✔ POST /stats: won must be a boolean (2.673523ms)
+✔ POST /stats: guesses must be a non-negative integer (1.495775ms)
+✔ POST /stats: date must be a valid YYYY-MM-DD date (2.759461ms)
+✔ POST /stats: valid body but no Devvit Redis -> fails closed with JSON 500 (1.529655ms)
+✔ POST /share: no userId -> 401 (0.654542ms)
+✔ POST /share: malformed JSON body -> 400 (0.536234ms)
+✔ POST /share: postId must be a valid t3_ id (2.050478ms)
+✔ POST /share: text must be a non-empty string (1.23271ms)
+✔ POST /share: text longer than 1000 chars -> 400 (0.507982ms)
+✔ POST /share: valid body but no Devvit runtime -> fails closed with JSON 500 (1.313251ms)
+✔ word lists: ANSWERS has 1500-2500 entries (3.971891ms)
+✔ word lists: VALID is larger than ANSWERS (0.365128ms)
+✔ word lists: all words are lowercase 5 letters a-z (10.259818ms)
+✔ word lists: no duplicate ANSWERS (0.576755ms)
+✔ word lists: no duplicate VALID (0.71914ms)
+✔ word lists: every ANSWER is in VALID (10.048692ms)
+✔ word lists: no profanity in lists (4.8504ms)
+✔ determinism: same date -> same word (0.518358ms)
+✔ determinism: day numbers 2026-12-07=#1, 2026-12-08=#2, 2026-12-09=#3 (52.760374ms)
+✔ determinism: contest-window words are bends / adult / shock (0.789024ms)
+✔ determinism: 30 consecutive days, no back-to-back repeat, all distinct (1.163225ms)
+✔ determinism: different days -> different words (7 vs 8 Dec) (8.86138ms)
+✔ determinism: Date object uses local date (0.324136ms)
+✔ determinism: hashDate is stable and formatLocalDate pads (0.282084ms)
+✔ dayNumber: throws on malformed dates (4.11745ms)
+✔ evaluateGuess: APPLE vs PAPER (4.526464ms)
+✔ evaluateGuess: APPLE vs PPPPP (0.204256ms)
+✔ evaluateGuess: APPLE vs ALPHA (2.906201ms)
+✔ evaluateGuess: EERIE vs EAGLE (2.59917ms)
+✔ evaluateGuess: BANAL vs LLAMA (0.180932ms)
+✔ evaluateGuess: SASSY vs ASSES (0.111097ms)
+✔ evaluateGuess: LEVEL vs EATEN (1.363156ms)
+✔ evaluateGuess: CIVIC vs VIVID (0.189865ms)
+✔ evaluateGuess: CRANE vs CRANE (2.924539ms)
+✔ evaluateGuess: CRANE vs BLIMP (0.171988ms)
+✔ evaluateGuess: case-insensitive, throws on wrong length (0.356305ms)
+✔ isValidWord / isAnswerWord (0.309334ms)
+✔ game flow: win in 1 guess (5.975998ms)
+✔ game flow: loss after 6 wrong guesses (4.976228ms)
+✔ game flow: invalid guess throws, game-over guess throws (4.07154ms)
+✔ game flow: input state is not mutated (0.234011ms)
+✔ game flow: createGame carries day number and date (0.21337ms)
+✔ share format: emoji rows map statuses correctly (0.190025ms)
+✔ share format: 4/6 win share text (10.436583ms)
+✔ share format: loss share text shows 6/6, no streak line when streak=0 (1.820532ms)
+ℹ tests 67
+ℹ suites 0
+ℹ pass 67
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1988.147472
+EXIT_UNIT=0

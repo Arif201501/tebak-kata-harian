@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""Expand the VALID guess list for Tebak Kata Harian (one-off, Dec 2026).
+
+Problem: the old VALID list (3,013 words, generated locally by
+build_words.py from small curated files) rejected common English words
+(playtest: "EBONY" -> "Not in word list").
+
+Fix: VALID is now the canonical Wordle guess list plus every ANSWERS word:
+  source: https://github.com/tabatkins/wordle-list (file "words")
+          "A randomly-ordered list of all possible words that are
+          potentially valid guesses in wordle, taken straight from the
+          game's source code." (repo README)
+          Vendored copy: tools/tabatkins-wordle-words.txt
+          sha256: 9df5dad1b44cf1b9e0fa7c3ebff94d69ff7efb59f8691ac88e74e1c7b3da121e
+  VALID = sorted((tabatkins_words | ANSWERS | EXTRA_WORDS) - PROFANITY)
+  PROFANITY = the project's blocklist (the bad set in
+  src/shared/logic.test.ts "no profanity in lists"; identical to the
+  5-letter words in the PROFANITY set of tebak-kata-staging/build_words.py).
+
+ANSWERS is NOT touched by this script: it is read from src/shared/words.ts
+and written back verbatim (same words, same order). The daily words
+(7 Dec = bends, 8 Dec = adult, 9 Dec = shock) depend on ANSWERS, and
+ANSWERS is unchanged, so they stay.
+
+Run: python3 tools/expand_valid.py   (from the project root)
+"""
+import hashlib
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+WORDS_TS = ROOT / "src" / "shared" / "words.ts"
+SOURCE = HERE / "tabatkins-wordle-words.txt"
+
+WORD_RE = re.compile(r"^[a-z]{5}$")
+
+# Project profanity blocklist: the 5-letter words in src/shared/logic.test.ts
+# ("no profanity in lists") — identical to the 5-letter words in the
+# PROFANITY set of tebak-kata-staging/build_words.py.
+PROFANITY = set(
+    """fuck fucks shit shits cunt cunts bitch whore sluts twats wanks dicks
+    cocks prick asses boobs turds craps damns hells porns penis feces semen
+    pubic spunk horny""".split()
+)
+
+# Genuinely common English words that the canonical Wordle list happens to
+# lack, found by QC (Dec 2026): "vetos" was in the old locally-generated
+# VALID but is not in tabatkins. Proper nouns and generator artifacts from
+# the old list (april, cairo, tokyo, anons, bleds, ...) are NOT restored —
+# the canonical list excludes proper nouns deliberately.
+EXTRA_WORDS = {"vetos"}
+
+
+def parse_words_ts(text: str) -> tuple[list[str], list[str]]:
+    ans = re.search(r"export const ANSWERS: string\[\] = \[(.*?)\];", text, re.S)
+    val = re.search(r"export const VALID: string\[\] = \[(.*?)\];", text, re.S)
+    if ans is None or val is None:
+        raise SystemExit("could not parse ANSWERS/VALID from words.ts")
+    answers = re.findall(r'"([a-z]{5})"', ans.group(1))
+    valid = re.findall(r'"([a-z]{5})"', val.group(1))
+    return answers, valid
+
+
+def emit(name: str, words: list[str]) -> str:
+    out = [f"export const {name}: string[] = ["]
+    for i in range(0, len(words), 10):
+        out.append("  " + ", ".join(f'"{w}"' for w in words[i : i + 10]) + ",")
+    out.append("];")
+    return "\n".join(out)
+
+
+def hash_date(s: str) -> int:
+    """FNV-1a 32-bit, same as hashDate() in src/shared/logic.ts."""
+    h = 0x811C9DC5
+    for ch in s:
+        h ^= ord(ch)
+        h = (h * 0x01000193) & 0xFFFFFFFF
+    return h
+
+
+def main() -> None:
+    old_text = WORDS_TS.read_text(encoding="utf-8")
+    answers, old_valid = parse_words_ts(old_text)
+    if answers != sorted(answers):
+        raise SystemExit("ANSWERS is not sorted — refusing to rewrite")
+    if len(set(answers)) != len(answers):
+        raise SystemExit("ANSWERS has duplicates — refusing to rewrite")
+
+    raw = SOURCE.read_text(encoding="utf-8")
+    digest = hashlib.sha256(raw.encode("utf-8")).hexdigest()
+    print("source sha256:", digest)
+    tabatkins = {w.strip() for w in raw.splitlines() if WORD_RE.match(w.strip())}
+    new_valid = sorted((tabatkins | set(answers) | EXTRA_WORDS) - PROFANITY)
+    removed = sorted((tabatkins | set(answers) | EXTRA_WORDS) & PROFANITY)
+    print("profanity removed:", len(removed), removed)
+    print("OLD VALID:", len(old_valid), "-> NEW VALID:", len(new_valid))
+    print("ANSWERS:", len(answers), "(unchanged)")
+    print(
+        "ebony in VALID:",
+        "ebony" in new_valid,
+        "| ebony in ANSWERS:",
+        "ebony" in answers,
+    )
+    print("all ANSWERS in VALID:", set(answers) <= set(new_valid))
+    for date, want in [
+        ("2026-12-07", "bends"),
+        ("2026-12-08", "adult"),
+        ("2026-12-09", "shock"),
+    ]:
+        got = answers[hash_date(date) % len(answers)]
+        status = "OK" if got == want else "MISMATCH"
+        print(f"daily {date}: {got} (want {want}) {status}")
+        if got != want:
+            raise SystemExit("daily word changed — aborting")
+
+    header = f"""// Tebak Kata Harian — word lists.
+// ANSWERS: curated common 5-letter English words (daily answers). UNCHANGED
+//   from the original build (generated by build_words.py in
+//   tebak-kata-staging/) — do not edit: the daily words depend on it.
+// VALID: all acceptable guesses. Source: tabatkins/wordle-list
+//   (https://github.com/tabatkins/wordle-list, file "words", sha256 {digest}),
+//   "a randomly-ordered list of all possible words that are potentially
+//   valid guesses in wordle, taken straight from the game's source code"
+//   (repo README) — 14,855 words, plus every ANSWERS word and 1 extra
+//   common word (vetos, missing from the canonical list), minus
+//   {len(removed)} words removed by the project's profanity blocklist.
+// All lowercase, no profanity, no duplicates.
+//
+// Counts: ANSWERS={len(answers)} VALID={len(new_valid)}
+
+"""
+    WORDS_TS.write_text(
+        header + emit("ANSWERS", answers) + "\n\n" + emit("VALID", new_valid) + "\n",
+        encoding="utf-8",
+    )
+    print("wrote", WORDS_TS)
+
+
+if __name__ == "__main__":
+    main()

@@ -116,7 +116,6 @@ src/
     words.ts           # Answer + valid-guess word lists
     api.ts             # Client↔server API/stats/share contract
 tools/                 # Per-project tsconfig files (client/server/shared/vite)
-.github/workflows/ci.yaml  # CI: type-check, lint, unit tests, build
 ```
 
 Key rules from `AGENTS.md`: use `navigateTo` from `@devvit/web/client` instead of `window.location`; use `showToast`/`showForm` instead of `window.alert`; keep heavy dependencies in `game.html`, not `splash.html`; and do not use blocks or `@devvit/public-api` code — this project is Devvit web only.

@@ -33,7 +33,7 @@ To play, open the daily post, tap to expand the game, and guess a 5-letter Engli
 - **Fast feed experience** — two entry points in `devvit.json`: a lightweight `splash.html` inline view shown in the feed, and the full `game.html` expanded view. Heavy dependencies live only in the game view.
 - **Post creation** — a moderator menu item ("Create a new post", `src/server/routes/menu.ts` + `src/server/core/post.ts`) creates the daily post with the title "Tebak Kata Harian — Daily 5-Letter Word Puzzle".
 
-**Workflow:** built from the Devvit React starter (`npm create devvit@latest --template=react`), developed with `npm run dev` (`devvit playtest`) for live testing on Reddit, and verified with `npm run test:types`, `npm run lint`, `npm run test:unit`, and `npm run build` (also enforced by CI in `.github/workflows/ci.yaml`).
+**Workflow:** built from the Devvit React starter (`npm create devvit@latest --template=react`), developed with `npm run dev` (`devvit playtest`) for live testing on Reddit, and verified with `npm run test:types`, `npm run lint`, `npm run test:unit`, and `npm run build` (see README for the command list).
 
 ---
 
